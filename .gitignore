@@ -3,6 +3,9 @@
 /build_test/
 /build_log.txt
 
+# local build artifacts (APK is published via GitHub Releases)
+/dist/
+
 # local signing key (build.sh regenerates it when missing)
 /keystore/
 
