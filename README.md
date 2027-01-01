@@ -4,7 +4,7 @@
 
 An Android remote control for SONY BRAVIA TVs. The UI is hand-drawn on a single `Canvas` (layout inspired by [Nemo TV Remote](https://nemoapps.com/zh-Hans/tvremote/)), written in plain Java with no Gradle and no third-party dependencies.
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) ![platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-green) ![build](https://img.shields.io/badge/build-aapt2%20%2B%20javac%20%2B%20d8-lightgrey)
+![version](https://img.shields.io/badge/version-0.0.1-blue) ![platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-green) ![build](https://img.shields.io/badge/build-aapt2%20%2B%20javac%20%2B%20d8-lightgrey)
 
 ---
 
@@ -27,12 +27,12 @@ An Android remote control for SONY BRAVIA TVs. The UI is hand-drawn on a single 
 
 ### 安装方式
 
-1. 下载 [`dist/BraviaRemote-1.0.0.apk`](dist/BraviaRemote-1.0.0.apk) 并传到手机；
+1. 下载 [`dist/BraviaRemote-0.0.1.apk`](dist/BraviaRemote-0.0.1.apk) 并传到手机；
 2. 在手机上允许「安装未知应用」，点击 APK 安装；
 3. 或使用 adb：
 
 ```bash
-adb install -r dist/BraviaRemote-1.0.0.apk
+adb install -r dist/BraviaRemote-0.0.1.apk
 ```
 
 要求 **Android 8.0（API 26）及以上**，无原生库，所有架构通用。安装包使用 `keystore/bravia.jks` 签名（该私钥未提交到仓库，自行构建的 APK 签名不同，覆盖安装前需先卸载旧版）。
@@ -107,7 +107,7 @@ adb install -r dist/BraviaRemote-1.0.0.apk
 export JAVA_HOME=/path/to/jdk-17
 export ANDROID_HOME=/path/to/android-sdk
 bash tools/build.sh
-# 产物：dist/BraviaRemote-1.0.0.apk
+# 产物：dist/BraviaRemote-0.0.1.apk
 ```
 
 构建流程：`aapt2 compile → aapt2 link → javac --release 8 → d8 → zipalign → apksigner`。若 `keystore/bravia.jks` 不存在，脚本会用 `keytool` 自动生成（alias `bravia`，默认口令 `bravia123`，发布前请自行替换）。
@@ -172,12 +172,12 @@ tools/tvshim/                 电视端替身 provider（方案 B，最终未使
 
 ### Installation
 
-1. Download [`dist/BraviaRemote-1.0.0.apk`](dist/BraviaRemote-1.0.0.apk) and copy it to your phone;
+1. Download [`dist/BraviaRemote-0.0.1.apk`](dist/BraviaRemote-0.0.1.apk) and copy it to your phone;
 2. Allow "Install unknown apps" and open the APK;
 3. Or with adb:
 
 ```bash
-adb install -r dist/BraviaRemote-1.0.0.apk
+adb install -r dist/BraviaRemote-0.0.1.apk
 ```
 
 Requires **Android 8.0 (API 26) or newer**. No native libraries — works on every ABI. The shipped APK is signed with `keystore/bravia.jks`, which is *not* committed; a self-built APK uses a different key, so uninstall the existing app before installing your own build.
@@ -252,7 +252,7 @@ On the TV: **Settings → Network & Internet → Remote start → On**. Without 
 export JAVA_HOME=/path/to/jdk-17
 export ANDROID_HOME=/path/to/android-sdk
 bash tools/build.sh
-# output: dist/BraviaRemote-1.0.0.apk
+# output: dist/BraviaRemote-0.0.1.apk
 ```
 
 Pipeline: `aapt2 compile → aapt2 link → javac --release 8 → d8 → zipalign → apksigner`. If `keystore/bravia.jks` is missing, build.sh creates it via `keytool` (alias `bravia`, default password `bravia123` — replace it for your own builds).

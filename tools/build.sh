@@ -27,7 +27,7 @@ echo "[2/7] aapt2 link"
 "$BT/aapt2.exe" link -o "$BUILD/unsigned.apk" -I "$PLATFORM" \
   --manifest "$SRC/AndroidManifest.xml" -R "$BUILD/res.zip" \
   --java "$BUILD/gen" --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0.0 --auto-add-overlay
+  --version-code 1 --version-name 0.0.1 --auto-add-overlay
 
 echo "[3/7] javac"
 cd "$ROOT"
@@ -52,7 +52,7 @@ if [ ! -f "$KS" ]; then
 fi
 
 echo "[7/7] apksigner"
-OUT="$ROOT/dist/BraviaRemote-1.0.0.apk"
+OUT="$ROOT/dist/BraviaRemote-0.0.1.apk"
 "$BT/apksigner.bat" sign --ks "$KS" --ks-key-alias bravia --ks-pass pass:bravia123 --key-pass pass:bravia123 \
   --out "$OUT" "$BUILD/aligned.apk"
 "$BT/apksigner.bat" verify --print-certs "$OUT" | head -4
