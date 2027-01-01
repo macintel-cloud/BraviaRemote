@@ -1,0 +1,23 @@
+# build output
+/build/
+/build_test/
+/build_log.txt
+
+# local signing key (build.sh regenerates it when missing)
+/keystore/
+
+# screenshots & debug captures
+/shots/
+
+# test / helper artifacts
+/tools/test/classes/
+/tools/test/mock.log
+/tools/tvshim/build/
+/tools/tvshim/dist/
+
+# misc
+*.idsig
+*.class
+.DS_Store
+Thumbs.db
+.workbuddy/

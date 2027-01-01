@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HotelSettingsShim: workaround for Sony BRAVIA (Android 8) firmware bug where
+  Settings > Network > Home network setup crashes in HomeNetworkSettingsActivity
+  because the provider authority com.sony.dtv.b2b.hotelsettings does not exist
+  on consumer firmware. This APK only exposes an empty ContentProvider with
+  that authority so the settings screen can open. It does not read or change
+  anything else. Uninstall with: adb uninstall com.will.hotelshim
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.will.hotelshim"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
+    <application android:label="HomeNetworkSettings Shim">
+        <provider
+            android:name=".HotelShimProvider"
+            android:authorities="com.sony.dtv.b2b.hotelsettings"
+            android:exported="true" />
+    </application>
+</manifest>

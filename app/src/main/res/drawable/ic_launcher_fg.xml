@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- remote body -->
+    <path
+        android:fillColor="#FFF3F4F6"
+        android:pathData="M51,25h6c5,0 9,4 9,9v40c0,5 -4,9 -9,9h-6c-5,0 -9,-4 -9,-9v-40c0,-5 4,-9 9,-9z" />
+    <!-- status LED -->
+    <path
+        android:fillColor="#FF35D6E8"
+        android:pathData="M54,29.2a2.1,2.1 0 1,1 -0.01,0z" />
+    <!-- d-pad ring -->
+    <path
+        android:pathData="M54,39.6a8.4,8.4 0 1,1 -0.01,0z"
+        android:strokeColor="#FF15181C"
+        android:strokeWidth="2.6" />
+    <!-- d-pad center -->
+    <path
+        android:fillColor="#FF15181C"
+        android:pathData="M54,45.2a2.8,2.8 0 1,1 -0.01,0z" />
+    <!-- key dots -->
+    <path
+        android:fillColor="#FF15181C"
+        android:pathData="M49.2,63.2a2,2 0 1,1 -0.01,0zM58.8,63.2a2,2 0 1,1 -0.01,0zM49.2,71.2a2,2 0 1,1 -0.01,0zM58.8,71.2a2,2 0 1,1 -0.01,0z" />
+</vector>
