@@ -472,7 +472,13 @@ public class MainActivity extends Activity implements RemoteView.Listener, Remot
         body.addView(Ui.vspace(this, 10));
         body.addView(Ui.divider(this));
         body.addView(Ui.vspace(this, 10));
-        body.addView(Ui.text(this, "BRAVIA 遥控 1.0.0\n通过局域网 IP 控制（IRCC-IP）连接 Sony BRAVIA 电视，无需红外发射器。", 12f, Ui.FAINT, false));
+        String ver = "0.0.1";
+        try {
+            String vn = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            if (vn != null && !vn.isEmpty()) ver = vn;
+        } catch (Exception ignored) {
+        }
+        body.addView(Ui.text(this, "BRAVIA 遥控 " + ver + "\n通过局域网 IP 控制（IRCC-IP）连接 Sony BRAVIA 电视，无需红外发射器。", 12f, Ui.FAINT, false));
         Ui.sheet(this, "遥控器外观", "选择样式与显示内容，立即生效", body);
     }
 
