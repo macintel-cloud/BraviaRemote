@@ -193,7 +193,16 @@ public class RemoteController {
                 try {
                     TvClient.SystemInfo si = c.getSystemInfo();
                     final String ps = c.getPowerStatus();
-                    final TvClient.VolumeInfo vi = c.getVolume();
+                    // A TV in standby answers system/power queries but rejects audio queries with
+                    // "40005 Display Is Turned off". Treat that as "online, volume unknown" instead
+                    // of a failed connection so the power key can still wake the TV.
+                    TvClient.VolumeInfo volTmp;
+                    try {
+                        volTmp = c.getVolume();
+                    } catch (Exception ignored) {
+                        volTmp = null;
+                    }
+                    final TvClient.VolumeInfo vi = volTmp;
                     saveSystemCache(dev, si);
                     Map<String, String> ri = null;
                     try {
@@ -228,9 +237,15 @@ public class RemoteController {
                                 if (dev.slots.isEmpty()) autoFillSlots(dev, fapps);
                             }
                             if (finputs != null) inputs = finputs;
-                            volume = vi.volume;
-                            volumeMax = vi.max <= 0 ? 100 : vi.max;
-                            mute = vi.mute;
+                            if (vi != null) {
+                                volume = vi.volume;
+                                volumeMax = vi.max <= 0 ? 100 : vi.max;
+                                mute = vi.mute;
+                            } else {
+                                volume = -1;
+                                volumeMax = 100;
+                                mute = false;
+                            }
                             cb.onVolume(volume, volumeMax, mute);
                             power = parsePower(ps);
                             cb.onPower(power);
