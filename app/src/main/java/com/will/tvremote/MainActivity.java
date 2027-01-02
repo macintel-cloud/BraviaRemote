@@ -472,7 +472,7 @@ public class MainActivity extends Activity implements RemoteView.Listener, Remot
         body.addView(Ui.vspace(this, 10));
         body.addView(Ui.divider(this));
         body.addView(Ui.vspace(this, 10));
-        String ver = "0.0.1";
+        String ver = "0.0.2";
         try {
             String vn = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             if (vn != null && !vn.isEmpty()) ver = vn;
